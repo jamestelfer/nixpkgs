@@ -13,22 +13,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "15nq1kg8lwvjh0a4b9wiqm0qzpx1ywvz9qx3jahp9ahi2xxnxy12";
-    aarch64-linux = "06bxrf6dyzh37r3jhf0nwlsqhym2s348slqicv14skpkds3ihsjf";
-    x86_64-darwin = "0wi571jmh5kmra6xkp896sfxpnasi0jkw1rva41znxjd95n2v4yl";
-    aarch64-darwin = "06bpzj18gl0pp9ldcglc94mhdgqz8w79gwvmcifgr8z5dpdnbf2v";
+    x86_64-linux = "0fr5hcbvwbqwc4zzcaragdknisya9zfz3agm05rv971r6gv6bwnc";
+    aarch64-linux = "15n1rgb3f0cyhyafg14mg97gwhl4r1z15wdf1lil96zn48lw6yyr";
+    x86_64-darwin = "1gp5vyixm818dsgmixrwpd4gyykyfvz0ixvqjg4cl21xpg4acyp1";
+    aarch64-darwin = "14rrxcqfkjxcn54l2zk7rhk9azvjg8z3w90vg2fsyhsv5d5c3a6v";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/jamestelfer/sandy/releases/download/v0.14.1/sandy-0.14.1-linux-x64.tar.gz";
-    aarch64-linux = "https://github.com/jamestelfer/sandy/releases/download/v0.14.1/sandy-0.14.1-linux-arm64.tar.gz";
-    x86_64-darwin = "https://github.com/jamestelfer/sandy/releases/download/v0.14.1/sandy-0.14.1-darwin-x64.tar.gz";
-    aarch64-darwin = "https://github.com/jamestelfer/sandy/releases/download/v0.14.1/sandy-0.14.1-darwin-arm64.tar.gz";
+    x86_64-linux = "https://github.com/jamestelfer/sandy/releases/download/v0.14.2/sandy-0.14.2-linux-x64.tar.gz";
+    aarch64-linux = "https://github.com/jamestelfer/sandy/releases/download/v0.14.2/sandy-0.14.2-linux-arm64.tar.gz";
+    x86_64-darwin = "https://github.com/jamestelfer/sandy/releases/download/v0.14.2/sandy-0.14.2-darwin-x64.tar.gz";
+    aarch64-darwin = "https://github.com/jamestelfer/sandy/releases/download/v0.14.2/sandy-0.14.2-darwin-arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "sandy";
-  version = "0.14.1";
+  version = "0.14.2";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
