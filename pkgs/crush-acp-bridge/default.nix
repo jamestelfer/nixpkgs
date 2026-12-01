@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "1637skvjz3j92da2kvlsxv0a7ravgqwhsyrcwd1qasynaaqz8zz0";
-    aarch64-linux = "0b1ij56vxpws2vryz3cl1galy5j8j6q3qxqpw6w4nfm6g88d4r68";
-    x86_64-darwin = "131bcfcic90n1yjnqrwlnl0fijff365wicwmqyz0s4qzw0wk15h6";
-    aarch64-darwin = "11xb60gqh5n4y64swf14arsza2jddki4p41vdi78f85h3pj7cm1g";
+    x86_64-linux = "03pkq2yr5myhmvhj053awv6rciwz0fak5xwl88g3n9l2qpvc0yca";
+    aarch64-linux = "1ln9habdr6x53z0gznjp928746ibhiaxzp7vj5lr5ggb89ddls8f";
+    x86_64-darwin = "0p9zlyalq2y3lslamhakfr6756x9i7sq8xiawsgn9g2ywfvypq21";
+    aarch64-darwin = "0vzkrcq54pdbgcppdvh99ngl78hhpkif34b04dvrf4vi2dgf0qg0";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/jamestelfer/crush-acp-bridge/releases/download/v0.1.0/crush-acp-bridge_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/jamestelfer/crush-acp-bridge/releases/download/v0.1.0/crush-acp-bridge_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/jamestelfer/crush-acp-bridge/releases/download/v0.1.0/crush-acp-bridge_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/jamestelfer/crush-acp-bridge/releases/download/v0.1.0/crush-acp-bridge_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/jamestelfer/crush-acp-bridge/releases/download/v0.1.1/crush-acp-bridge_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/jamestelfer/crush-acp-bridge/releases/download/v0.1.1/crush-acp-bridge_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/jamestelfer/crush-acp-bridge/releases/download/v0.1.1/crush-acp-bridge_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/jamestelfer/crush-acp-bridge/releases/download/v0.1.1/crush-acp-bridge_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "crush-acp-bridge";
-  version = "0.1.0";
+  version = "0.1.1";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
