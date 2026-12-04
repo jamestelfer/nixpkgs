@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "0ka846m1918fqqpyyyds3d1bivc8j7dn1ivjgcxjn8lqs2z7i011";
-    aarch64-linux = "0488jr65v9gq9dp4fjggk1m4gkl3izlpid27ncvf0nrv9idi75f5";
-    x86_64-darwin = "1dr4ibkglg1wkgyvi0lxdafxcdb182adqdbn2jsbmj31giyga9p5";
-    aarch64-darwin = "1769kj5cszbfhbji2gvz8zl96g9sszypl2w0g6zj52r0vqk01qmi";
+    x86_64-linux = "1bqv060rvajxr89c1hqd18qp985shmh12aggq6n1mx460q58q4fv";
+    aarch64-linux = "1m9v5rcb3wkb3qysfr5vxa9qq9f6c0dfcm5swaidj2f3x2sibyz7";
+    x86_64-darwin = "189hxyx7n3lz3masyv5351br3fly1j2h0awvi9lhrkys1ar2lfrk";
+    aarch64-darwin = "1xyrjniy1b1dz762zcz3mhdjmpsiskq8cz3lzip3vjqjl7rq80y8";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/jamestelfer/imds-broker/releases/download/v0.6.0/imds-broker_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/jamestelfer/imds-broker/releases/download/v0.6.0/imds-broker_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/jamestelfer/imds-broker/releases/download/v0.6.0/imds-broker_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/jamestelfer/imds-broker/releases/download/v0.6.0/imds-broker_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/jamestelfer/imds-broker/releases/download/v0.6.1/imds-broker_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/jamestelfer/imds-broker/releases/download/v0.6.1/imds-broker_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/jamestelfer/imds-broker/releases/download/v0.6.1/imds-broker_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/jamestelfer/imds-broker/releases/download/v0.6.1/imds-broker_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "imds-broker";
-  version = "0.6.0";
+  version = "0.6.1";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
