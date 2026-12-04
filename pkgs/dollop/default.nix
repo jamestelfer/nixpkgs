@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "0w9gb9piz2q46g9xifvrgws37viilb74993sxn1g2jl78w85z47z";
-    aarch64-linux = "12kpna0737j476idnak4a00lnda4flz6dwy20cdn0d6jlk0z5lww";
-    x86_64-darwin = "1z8agln206z486yhfp0vpv29cyawgfbiman511lmga78nwn52721";
-    aarch64-darwin = "0i3slwb9jibad8hrki0b9wqhh8wfwfipkkizcnl4g6g49hv8z2cd";
+    x86_64-linux = "1k00x3clniywx51mvv27x0nzrw6bgpfy688hd65j1876dwx0gnf0";
+    aarch64-linux = "13ls7crkhd814xlycpixsiqaijwjy5x68bylc8ggf293kw1svax7";
+    x86_64-darwin = "0lw88056zpjhhljbih37c9z4n7kwkpj4a6ar0q9v15nd5wn38pap";
+    aarch64-darwin = "153pzq67z7rn1dh2wq7m05pvmcnxkczfdkmmy4rihvwk0c3byhz9";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/jamestelfer/dollop/releases/download/v1.22.1/dollop_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/jamestelfer/dollop/releases/download/v1.22.1/dollop_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/jamestelfer/dollop/releases/download/v1.22.1/dollop_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/jamestelfer/dollop/releases/download/v1.22.1/dollop_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/jamestelfer/dollop/releases/download/v1.22.2/dollop_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/jamestelfer/dollop/releases/download/v1.22.2/dollop_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/jamestelfer/dollop/releases/download/v1.22.2/dollop_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/jamestelfer/dollop/releases/download/v1.22.2/dollop_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "dollop";
-  version = "1.22.1";
+  version = "1.22.2";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
