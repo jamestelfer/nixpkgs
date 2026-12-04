@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "005rgss413zn8nvs6ncvbzkfl9xbhpnk31fr41jbkcw971qaak78";
-    aarch64-linux = "1vwfm8q23hqkdk3h1gi2vvjqslbkpkl1vxrhkxrnf1hhxdyxxxhz";
-    x86_64-darwin = "0ya76r37dhf5jhlgb7nwh92dqwv13r1gbl80nbjk0sagq6j2s7zq";
-    aarch64-darwin = "00jyyx4sydy2ksbdp080fyb2ackggj4i33g88qxzrzapjnkfxvyv";
+    x86_64-linux = "1hd9x150dfff9bxm67qc9p998wc6vsdg4sx3hlffxrqlslcfnsv3";
+    aarch64-linux = "16w2zq8haiq0wxf1rqr4ny0wxx464ds8yxc0i57cc0yrgdj51h8m";
+    x86_64-darwin = "0aydk8z3jphph4zc7jndn9yfv5v1nqkvxbsmnb3dayfm1jzsiqgr";
+    aarch64-darwin = "0b7k0jywcrk77mzgqa70r4c1bccsp1n6wfdrcmpakcyrwdifwsid";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/jamestelfer/autoport/releases/download/v1.0.0/autoport_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/jamestelfer/autoport/releases/download/v1.0.0/autoport_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/jamestelfer/autoport/releases/download/v1.0.0/autoport_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/jamestelfer/autoport/releases/download/v1.0.0/autoport_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/jamestelfer/autoport/releases/download/v1.0.1/autoport_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/jamestelfer/autoport/releases/download/v1.0.1/autoport_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/jamestelfer/autoport/releases/download/v1.0.1/autoport_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/jamestelfer/autoport/releases/download/v1.0.1/autoport_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "autoport";
-  version = "1.0.0";
+  version = "1.0.1";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
