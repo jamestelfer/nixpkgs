@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "0xlb1hz9hwi4mfvj1f029dnw3jrxmni6v9d7cjq2ncp7lsz1f52d";
-    aarch64-linux = "04my8afd8vm9ggk6v11698s4l1q97v1386z2a5s0yc03gmdz98wm";
-    x86_64-darwin = "16gs09n215wwnk1vsh8ag96x1nswdcf8w0a6dv0cdcpw3xnjbmdr";
-    aarch64-darwin = "1nk8glvmcbrgv3fj0i5vyxsmp97yl36j3q893vdnx1gfm01kfb2d";
+    x86_64-linux = "0pq0a2ffjz7kd9aqj4gdjqqjld4n2bfm1zm9r6k5jaj41gy37n90";
+    aarch64-linux = "0d5nx5fw10ndrs4mycxwgpbdl728kj4a7vn406aj3xc9z1ixirap";
+    x86_64-darwin = "13b4fs5xr4fs16szjsyg49zmca0c5nk2vp29r2idb78n996x246h";
+    aarch64-darwin = "1mmhbcir3qds1pbb4znmxc1g4a4kbcwpby4rizwcc5gz7jfdf3k8";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/jamestelfer/acp-bridge/releases/download/v0.5.0/acp-bridge_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/jamestelfer/acp-bridge/releases/download/v0.5.0/acp-bridge_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/jamestelfer/acp-bridge/releases/download/v0.5.0/acp-bridge_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/jamestelfer/acp-bridge/releases/download/v0.5.0/acp-bridge_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/jamestelfer/acp-bridge/releases/download/v0.6.0/acp-bridge_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/jamestelfer/acp-bridge/releases/download/v0.6.0/acp-bridge_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/jamestelfer/acp-bridge/releases/download/v0.6.0/acp-bridge_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/jamestelfer/acp-bridge/releases/download/v0.6.0/acp-bridge_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "acp-bridge";
-  version = "0.5.0";
+  version = "0.6.0";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
