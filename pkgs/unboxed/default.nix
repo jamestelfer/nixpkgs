@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "0q7jd05hv5v94vaycisgaivcl27b4bw0j611h3vkbswmw3zjcj0j";
-    aarch64-linux = "0b5vcanv6w9h8b8crrzv22m1h5j1j8gm2ywnrwnxr8kgh35nglh0";
-    x86_64-darwin = "0a2k38zblisfzb0wjqdr0cz1m2i20j4kyaj32w84gm7b8605gw39";
-    aarch64-darwin = "0hngl1q0v83zl604c5rl58psihha2y5fl51i4kid5j7cgxj8cq80";
+    x86_64-linux = "0gxa8r3z6kwjbdpzswnfdyw9489kgh43cydpg0dy78kk5my64ygx";
+    aarch64-linux = "0zllk0ymp8jfkc5d8afh20vr0ipcakx7s0c9dyn3j9srarrvxkwp";
+    x86_64-darwin = "0i16yilzlkj1mf4cjhhrjyasf8cmh7xpj43wvsx8aj9d3vbd466r";
+    aarch64-darwin = "19v5s4iydhmkvfmfgfs5wh6pginwm8452p2svfrwnq98sqhmpyz0";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/jamestelfer/unboxed/releases/download/v0.1.0/unboxed_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/jamestelfer/unboxed/releases/download/v0.1.0/unboxed_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/jamestelfer/unboxed/releases/download/v0.1.0/unboxed_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/jamestelfer/unboxed/releases/download/v0.1.0/unboxed_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/jamestelfer/unboxed/releases/download/v0.1.1/unboxed_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/jamestelfer/unboxed/releases/download/v0.1.1/unboxed_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/jamestelfer/unboxed/releases/download/v0.1.1/unboxed_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/jamestelfer/unboxed/releases/download/v0.1.1/unboxed_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "unboxed";
-  version = "0.1.0";
+  version = "0.1.1";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
