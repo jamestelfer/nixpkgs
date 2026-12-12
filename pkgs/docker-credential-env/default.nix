@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "1gw4rs49qh7hgwc2bx13wfnr5aczb6cbacj6lilrs5f0xmnd6f3q";
-    aarch64-linux = "0h3ir02bhcc3dxi1zwhzzl64fdhqap7jr085x90xrf7wh99g08yb";
-    x86_64-darwin = "1bj5xcy0g4wd8gls07q2wjyrxiqk88kmxjv2p9xl106hwmzrqh0d";
-    aarch64-darwin = "1a65fya8xfccriiqwwd50mxrinbb79aaw1vz8pz76xgyhawn2x56";
+    x86_64-linux = "13fq633rli2bp0r6p91v4banbh1n7cd6akqxxd7kpx342yy6ygwj";
+    aarch64-linux = "09f8r3jfdg3yzf1s6qw3h1vxp3f34rx5crfiq018g4b713xf72y0";
+    x86_64-darwin = "19lz9hm2q92cxlxsplyqpqhl70bv01cz3laq9ci0bvq0ja08wihy";
+    aarch64-darwin = "0mj9z7bp409zv70v8qcqwk82fvp0p6rbpa02096jpvi7hyyzj170";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/jamestelfer/docker-credential-env/releases/download/v1.0.6/docker-credential-env_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/jamestelfer/docker-credential-env/releases/download/v1.0.6/docker-credential-env_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/jamestelfer/docker-credential-env/releases/download/v1.0.6/docker-credential-env_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/jamestelfer/docker-credential-env/releases/download/v1.0.6/docker-credential-env_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/jamestelfer/docker-credential-env/releases/download/v1.0.7/docker-credential-env_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/jamestelfer/docker-credential-env/releases/download/v1.0.7/docker-credential-env_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/jamestelfer/docker-credential-env/releases/download/v1.0.7/docker-credential-env_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/jamestelfer/docker-credential-env/releases/download/v1.0.7/docker-credential-env_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "docker-credential-env";
-  version = "1.0.6";
+  version = "1.0.7";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
