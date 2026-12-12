@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "15np6dsmrr9c2af8grv5h8ifqgnq29q11pqvii81p5v2m3vwv36w";
-    aarch64-linux = "07mzk2r5bv0alb3dvif5rhiw4jp1xfayv2568y2fp38wk5ig8nm4";
-    x86_64-darwin = "1wazzqb1vb1c83v3xglp56vzfbslk26g1kixjh0qdx17vi78h40r";
-    aarch64-darwin = "1kasrcfiilszvzy9wqbh7x5cd5hk0ngzpr35dglvmbjznbsphmrp";
+    x86_64-linux = "01a1nq4p4fv3vwl28samg5krb10ahhi9k8g6ywwrm9n0cx6x5dd0";
+    aarch64-linux = "0p4q477r8sar6kgsabm7hyxq43m8gj1cimd56vrgb6k0sk6briwj";
+    x86_64-darwin = "1vk300ybg9rampaplnjk8nqpg5qhz6i071rmwhxahyarx41sy5cn";
+    aarch64-darwin = "0wsbm0qcskg13i6jbh3xxk0m8lc2lw9d1dzrqk5ar0acgdgcz6qh";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/jamestelfer/boxed/releases/download/v1.3.4/boxed_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/jamestelfer/boxed/releases/download/v1.3.4/boxed_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/jamestelfer/boxed/releases/download/v1.3.4/boxed_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/jamestelfer/boxed/releases/download/v1.3.4/boxed_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/jamestelfer/boxed/releases/download/v1.3.5/boxed_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/jamestelfer/boxed/releases/download/v1.3.5/boxed_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/jamestelfer/boxed/releases/download/v1.3.5/boxed_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/jamestelfer/boxed/releases/download/v1.3.5/boxed_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "boxed";
-  version = "1.3.4";
+  version = "1.3.5";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
