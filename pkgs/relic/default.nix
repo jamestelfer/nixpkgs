@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "0nn8qn12n5y4r4c0ya3bsqr0ahwr0xc6hygnnwvyarna94pdhzv5";
-    aarch64-linux = "1ciflr3c0mql98n4yr5wvjq5dxjfb6fg7h7gj0i1dzrxrawfx2ki";
-    x86_64-darwin = "1f1v6wi0j6cdcm1j2pm8r387xfrzhkjva1vazs5dm76fb9yajnll";
-    aarch64-darwin = "0w0aiw6g4gamyz3h001lm6l4xfpp1355rkfpci538ir3di82n5f8";
+    x86_64-linux = "15rcdfx3n4lbd3p208rwgwgn1ycx32x3p5mc37w4shzn4ry36zx0";
+    aarch64-linux = "1p32vyz8lqw0c5675xl0psv7lp7sxd5vbwd7psnn6qnjzh2fxfss";
+    x86_64-darwin = "160qydf1jg0l6m7qaxiznyzkk809lcy65ajn0xzw9c54hnda5813";
+    aarch64-darwin = "066r2hdikygbii8lm22j2hbvpprm0kw1w3wnf4ky17lzv53lh14l";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/jamestelfer/relic/releases/download/v0.3.1/relic_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/jamestelfer/relic/releases/download/v0.3.1/relic_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/jamestelfer/relic/releases/download/v0.3.1/relic_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/jamestelfer/relic/releases/download/v0.3.1/relic_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/jamestelfer/relic/releases/download/v0.3.2/relic_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/jamestelfer/relic/releases/download/v0.3.2/relic_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/jamestelfer/relic/releases/download/v0.3.2/relic_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/jamestelfer/relic/releases/download/v0.3.2/relic_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "relic";
-  version = "0.3.1";
+  version = "0.3.2";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
